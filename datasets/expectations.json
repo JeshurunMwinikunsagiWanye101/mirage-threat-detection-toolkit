@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "description": "Synthetic expectation manifest: rule_id -> event IDs that should be detected (true positives or deliberate false-negative gap cases). Matches on benign events not listed here are scored as false positives.",
+  "expected_matches": {
+    "AUTH-001": [
+      "W-SEC-001",
+      "W-SEC-002",
+      "W-SEC-005"
+    ],
+    "AUTH-002": [
+      "W-SEC-006"
+    ],
+    "AUTH-003": [
+      "L-AUTH-001",
+      "L-AUTH-002",
+      "L-AUTH-006",
+      "L-AUTH-007"
+    ],
+    "PROC-001": [
+      "W-PROC-002",
+      "W-PROC-004"
+    ],
+    "PROC-002": [
+      "W-PROC-006",
+      "W-PROC-007"
+    ],
+    "PROC-003": [
+      "W-PROC-009",
+      "W-PROC-010"
+    ],
+    "PERS-001": [
+      "W-REG-001"
+    ],
+    "PERS-002": [
+      "W-PROC-012"
+    ],
+    "PERS-003": [
+      "W-SYS-001",
+      "W-SYS-004"
+    ],
+    "NET-001": [
+      "W-SEC-009",
+      "W-SEC-010"
+    ],
+    "NET-002": [
+      "P-DNS-001",
+      "P-DNS-003"
+    ],
+    "NET-003": [
+      "P-NET-001",
+      "P-NET-002"
+    ],
+    "EXF-001": [
+      "P-005",
+      "P-009"
+    ],
+    "EXF-002": [
+      "P-006",
+      "P-015"
+    ],
+    "EXF-003": [
+      "P-001",
+      "P-003",
+      "P-012",
+      "P-018"
+    ]
+  }
+}

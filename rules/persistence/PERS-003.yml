@@ -1,0 +1,30 @@
+title: Windows Service Created from Temporary Directory
+id: PERS-003
+status: test
+level: high
+description: Detects Windows System log Event ID 7045 where the service binary path points into a Temp directory, indicative of service-based persistence from an untrusted location.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+tags:
+  - attack.t1543.003
+  - attack.ta0003
+logsource:
+  category: event_log
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    ServiceFilePath|contains: '\Temp\'
+  filter:
+    User: 'CORP\SYSTEM_TRUSTED_INSTALLER'
+  condition: selection and not filter
+falsepositives:
+  - Installer packages that unpack a service binary into a temporary directory
+  - Approved deployment tooling operating as SYSTEM_TRUSTED_INSTALLER
+fields:
+  - EventID
+  - ServiceName
+  - ServiceFilePath
+  - User

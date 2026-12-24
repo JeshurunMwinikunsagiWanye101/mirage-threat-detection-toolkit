@@ -1,0 +1,30 @@
+title: Rundll32 Script or HTML Application Proxy Execution
+id: PROC-002
+status: stable
+level: high
+description: Detects rundll32.exe executing embedded JavaScript or the mshtml RunHTMLApplication export, consistent with LOLBAS proxy execution.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+tags:
+  - attack.t1218.011
+  - attack.ta0005
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection_js:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains: 'javascript:'
+  selection_mshtml:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains: 'mshtml,RunHTMLApplication'
+  condition: 1 of them
+falsepositives:
+  - Legacy line-of-business HTML applets launched via mshtml by approved administrators
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+  - User

@@ -1,0 +1,30 @@
+title: Long DNS Query to Tunnel-Like Domain
+id: NET-002
+status: test
+level: medium
+description: Detects DNS queries to *.tunnel.example.net whose query length exceeds 80 characters, a synthetic proxy for high-entropy DNS tunnelling indicators.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+tags:
+  - attack.t1071.004
+  - attack.ta0011
+logsource:
+  category: dns_query
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Query|endswith: '.tunnel.example.net'
+    QueryLength|gt: 80
+  filter:
+    Image|endswith: '\browser.exe'
+  condition: selection and not filter
+falsepositives:
+  - Security testing tools or approved DNS monitoring probes
+  - CDN or telemetry hostnames with unusually long labels
+fields:
+  - Query
+  - QueryLength
+  - Image
+  - User

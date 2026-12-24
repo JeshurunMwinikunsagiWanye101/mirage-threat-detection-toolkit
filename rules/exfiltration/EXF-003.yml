@@ -1,0 +1,32 @@
+title: Non-Browser Upload to Personal Cloud Storage
+id: EXF-003
+status: stable
+level: medium
+description: Detects proxy connections to Dropbox or OneDrive endpoints from processes other than approved browsers, a synthetic cloud-storage exfiltration indicator.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1567/002/
+tags:
+  - attack.t1567.002
+  - attack.ta0010
+logsource:
+  category: proxy
+  product: network
+detection:
+  selection_dropbox:
+    DestinationHost|contains: 'dropbox.com'
+  selection_onedrive:
+    DestinationHost|contains: 'onedrive.live.com'
+  filter:
+    ProcessName:
+      - 'chrome.exe'
+      - 'firefox.exe'
+  condition: (selection_dropbox or selection_onedrive) and not filter
+falsepositives:
+  - Approved sync clients installed by IT for known users
+  - Backup scripts explicitly authorized for cloud storage
+fields:
+  - DestinationHost
+  - ProcessName
+  - BytesSent
+  - User

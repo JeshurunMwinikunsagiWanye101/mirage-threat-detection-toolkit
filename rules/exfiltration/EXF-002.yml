@@ -1,0 +1,30 @@
+title: Non-Browser Large Upload over FTP
+id: EXF-002
+status: stable
+level: high
+description: Detects proxy FTP (port 21) uploads over 1 MB where the User-Agent is not a browser, indicating possible unencrypted protocol exfiltration.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1048/003/
+tags:
+  - attack.t1048.003
+  - attack.ta0010
+logsource:
+  category: proxy
+  product: network
+detection:
+  selection:
+    DestinationPort: 21
+    BytesSent|gt: 1000000
+  filter:
+    UserAgent|contains: 'Mozilla'
+  condition: selection and not filter
+falsepositives:
+  - Approved batch file transfers to partner FTP servers
+  - Legacy application integrations using non-browser FTP clients
+fields:
+  - DestinationPort
+  - BytesSent
+  - DestinationHost
+  - UserAgent
+  - ProcessName

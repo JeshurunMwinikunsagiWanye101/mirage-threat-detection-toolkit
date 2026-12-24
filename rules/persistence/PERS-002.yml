@@ -1,0 +1,30 @@
+title: Scheduled Task Creation via schtasks.exe
+id: PERS-002
+status: stable
+level: medium
+description: Detects creation of a Windows scheduled task via schtasks.exe /create, excluding tasks under the approved maintenance folder.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+tags:
+  - attack.t1053.005
+  - attack.ta0003
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  filter:
+    CommandLine|contains: '\ApprovedMaintenance\'
+  condition: selection and not filter
+falsepositives:
+  - Software installers and monitoring agents registering approved scheduled tasks
+  - Administrators creating maintenance jobs under ApprovedMaintenance
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+  - User

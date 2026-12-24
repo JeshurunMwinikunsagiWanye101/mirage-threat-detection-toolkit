@@ -1,0 +1,31 @@
+title: Registry Run Key Modification
+id: PERS-001
+status: stable
+level: high
+description: Detects Sysmon Event ID 13 registry value creation or modification under the current-user or local-machine Run key, a classic autostart persistence location. Excludes msiexec installer activity.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+tags:
+  - attack.t1547.001
+  - attack.ta0003
+logsource:
+  category: registry_event
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 13
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run'
+  filter:
+    Image|endswith: '\msiexec.exe'
+  condition: selection and not filter
+falsepositives:
+  - Software installers adding legitimate startup entries
+  - Endpoint management agents configuring approved autostart items
+fields:
+  - EventID
+  - TargetObject
+  - Details
+  - Image
+  - User

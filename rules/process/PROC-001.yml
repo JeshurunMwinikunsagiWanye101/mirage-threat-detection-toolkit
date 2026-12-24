@@ -1,0 +1,30 @@
+title: PowerShell Encoded Command Execution
+id: PROC-001
+status: stable
+level: high
+description: Detects powershell.exe invoked with an encoded command argument (-enc / -EncodedCommand), a common obfuscation technique for script execution. Excludes a documented automation parent process.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.t1059.001
+  - attack.ta0002
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: '-enc'
+  filter:
+    ParentImage|endswith: '\ansible.exe'
+  condition: selection and not filter
+falsepositives:
+  - Legitimate automation frameworks passing encoded PowerShell commands
+  - Configuration management tools with signed parent binaries
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+  - User

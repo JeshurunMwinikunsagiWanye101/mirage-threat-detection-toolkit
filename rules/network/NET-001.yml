@@ -1,0 +1,32 @@
+title: Administrative Share Access from Outside Management Subnet
+id: NET-001
+status: stable
+level: high
+description: Detects Security log Event ID 5140 access to C$ or ADMIN$ administrative shares from an IP outside the 10.0.0.* management subnet.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+tags:
+  - attack.t1021.002
+  - attack.ta0008
+logsource:
+  category: event_log
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5140
+    ShareName:
+      - 'C$'
+      - 'ADMIN$'
+  filter:
+    SourceIpAddress|startswith: '10.0.0.'
+  condition: selection and not filter
+falsepositives:
+  - Approved vulnerability scanners or administrators operating from a non-standard subnet
+  - File distribution jobs using administrative shares
+fields:
+  - EventID
+  - ShareName
+  - SourceIpAddress
+  - SubjectUserName

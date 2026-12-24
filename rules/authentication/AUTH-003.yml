@@ -1,0 +1,30 @@
+title: Linux SSH Root Password Failure
+id: AUTH-003
+status: stable
+level: medium
+description: Detects sshd failed password attempts targeting the root account from sources other than the approved jump host. Synthetic Linux authentication telemetry.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1110/
+tags:
+  - attack.t1110
+  - attack.ta0006
+logsource:
+  category: authentication
+  product: linux
+  service: sshd
+detection:
+  selection:
+    processname: 'sshd'
+    message|contains: 'Failed password for root'
+  filter:
+    src_ip: '10.0.0.5'
+  condition: selection and not filter
+falsepositives:
+  - Automated configuration management probes from the approved jump host
+  - Operators mistyping the root password during approved maintenance
+fields:
+  - processname
+  - message
+  - src_ip
+  - user

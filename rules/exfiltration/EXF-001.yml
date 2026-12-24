@@ -1,0 +1,28 @@
+title: Large Outbound Proxy Upload to External Host
+id: EXF-001
+status: stable
+level: high
+description: Detects proxy transactions sending 50 MB or more to a host outside the internal .internal.example.local domain, a synthetic exfiltration volume indicator.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1041/
+tags:
+  - attack.t1041
+  - attack.ta0010
+logsource:
+  category: proxy
+  product: network
+detection:
+  selection:
+    BytesSent|gte: 50000000
+  filter:
+    DestinationHost|endswith: '.internal.example.local'
+  condition: selection and not filter
+falsepositives:
+  - Approved large backups or software distribution to external mirrors
+  - Video-conferencing uploads over the corporate proxy
+fields:
+  - DestinationHost
+  - BytesSent
+  - ProcessName
+  - User

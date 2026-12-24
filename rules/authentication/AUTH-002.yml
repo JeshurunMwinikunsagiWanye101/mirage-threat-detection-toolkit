@@ -1,0 +1,35 @@
+title: Service Account Interactive or Remote Interactive Logon
+id: AUTH-002
+status: stable
+level: high
+description: Detects interactive (LogonType 2) or RemoteDesktop (LogonType 10) logons by accounts named svc_*, excluding the approved management jump host. May indicate misuse of a valid service account.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1078/
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+tags:
+  - attack.t1078
+  - attack.ta0001
+logsource:
+  category: event_log
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType:
+      - 2
+      - 10
+    TargetUserName|startswith: 'svc_'
+  filter:
+    SourceIpAddress: '10.0.0.5'
+  condition: selection and not filter
+falsepositives:
+  - Administrators interactively troubleshooting a service account from the approved jump host
+  - Vendor maintenance windows with documented service-account use
+fields:
+  - EventID
+  - LogonType
+  - TargetUserName
+  - SourceIpAddress
+  - WorkstationName

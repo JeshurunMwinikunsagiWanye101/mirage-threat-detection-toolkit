@@ -1,0 +1,31 @@
+title: Cmd.exe Network Configuration Discovery
+id: PROC-003
+status: stable
+level: low
+description: Detects cmd.exe executing 'net ' subcommands (for example net share or net view), used for network and share discovery. Excludes the approved monitoring service account.
+author: Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering
+references:
+  - https://attack.mitre.org/techniques/T1049/
+  - https://attack.mitre.org/techniques/T1059/
+tags:
+  - attack.t1049
+  - attack.t1059
+  - attack.ta0007
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    Image|endswith: '\cmd.exe'
+    CommandLine|contains: 'net '
+  filter:
+    User: 'CORP\svc_monitor'
+  condition: selection and not filter
+falsepositives:
+  - Help-desk troubleshooting of share or printer mappings
+  - Scheduled network inventory scripts running under svc_monitor
+fields:
+  - Image
+  - CommandLine
+  - User
