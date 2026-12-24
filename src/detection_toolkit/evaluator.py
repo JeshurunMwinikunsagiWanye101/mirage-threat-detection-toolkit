@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from .attack import AttackCatalog
 from .datasets import events_for_rule
 from .models import (
     DetectionRule,
-    Event,
     EvaluationReport,
+    Event,
     ExpectationManifest,
     RuleEvaluation,
     RuleMetrics,
@@ -93,7 +93,7 @@ def evaluate_rules(
         tn=sum(e.metrics.tn for e in evaluations),
     )
     return EvaluationReport(
-        generated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        generated_at=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         dataset_files=dataset_files or [],
         rules=evaluations,
         totals=totals,

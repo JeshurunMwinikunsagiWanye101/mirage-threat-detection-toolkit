@@ -7,7 +7,7 @@ from typing import Any
 
 from .errors import LoaderError
 from .loader import load_json
-from .models import ATTACK_TECHNIQUE_TAG_PREFIX, DetectionRule
+from .models import DetectionRule
 
 
 @dataclass
@@ -19,7 +19,7 @@ class AttackCatalog:
     path: str = "config/attack_catalog.json"
 
     @classmethod
-    def from_file(cls, path: Any, max_bytes: int) -> "AttackCatalog":
+    def from_file(cls, path: Any, max_bytes: int) -> AttackCatalog:
         data = load_json(path, max_bytes, label="ATT&CK catalog")
         if not isinstance(data, dict):
             raise LoaderError("ATT&CK catalog root must be an object", code="CATALOG_ERROR")

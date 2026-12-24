@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-
 ALLOWED_LEVELS = frozenset({"informational", "low", "medium", "high", "critical"})
 ALLOWED_STATUSES = frozenset({"experimental", "test", "stable", "deprecated", "unsupported"})
 REQUIRED_RULE_FIELDS = (
@@ -111,7 +110,7 @@ class DetectionRule:
     @classmethod
     def from_yaml_mapping(
         cls, data: dict[str, Any], *, category: str, source_path: str
-    ) -> "DetectionRule":
+    ) -> DetectionRule:
         return cls(
             title=str(data.get("title", "") or ""),
             id=str(data.get("id", "") or ""),

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import pytest
-
 from conftest import make_rule
+
 from detection_toolkit.errors import LoaderError
 from detection_toolkit.loader import load_yaml_mapping, resolve_within_root
 from detection_toolkit.validator import validate_library, validate_rule

@@ -78,7 +78,7 @@ Event
 
 ExpectationManifest(version, description, expected_matches: {rule_id: [event_id]})
 
-RuleMetrics(tp, fp, fn, tn, precision, recall, accuracy, f1, evaluated, expected, observed)
+RuleMetrics(tp, fp, fn, tn) with computed properties (evaluated, precision, recall, accuracy, f1)
 RuleEvaluation(rule_id, title, category, level, tactics, techniques, metrics,
                matched_event_ids, unexpected_matches, missed_expected_ids)
 EvaluationReport(rules[], totals, generated_at, dataset_files[])

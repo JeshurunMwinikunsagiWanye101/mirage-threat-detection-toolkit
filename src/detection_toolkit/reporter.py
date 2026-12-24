@@ -40,17 +40,21 @@ def render_evaluation_markdown(report: EvaluationReport) -> str:
         "",
         f"- Generated (UTC): `{report.generated_at}`",
         f"- Synthetic datasets: {', '.join(f'`{f}`' for f in report.dataset_files) or 'none'}",
-        f"- Events evaluated: **{report.total_events}** "
-        f"(benign: {report.benign_events}, malicious: {report.malicious_events})",
+        (
+            f"- Events evaluated: **{report.total_events}** "
+            f"(benign: {report.benign_events}, malicious: {report.malicious_events})"
+        ),
         f"- Rules evaluated: **{len(report.rules)}**",
         "",
         "## Aggregate Metrics (computed from observed vs expected matches)",
         "",
         "| TP | FP | FN | TN | Precision | Recall | Accuracy | F1 |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
-        f"| {report.totals.tp} | {report.totals.fp} | {report.totals.fn} | {report.totals.tn} "
-        f"| {_pct(report.totals.precision)} | {_pct(report.totals.recall)} "
-        f"| {_pct(report.totals.accuracy)} | {_pct(report.totals.f1)} |",
+        (
+            f"| {report.totals.tp} | {report.totals.fp} | {report.totals.fn} | {report.totals.tn} "
+            f"| {_pct(report.totals.precision)} | {_pct(report.totals.recall)} "
+            f"| {_pct(report.totals.accuracy)} | {_pct(report.totals.f1)} |"
+        ),
         "",
         "## Per-Rule Results",
         "",
@@ -92,10 +96,14 @@ def render_coverage_markdown(coverage: dict[str, Any]) -> str:
         "# MITRE ATT&CK Coverage & Gap Report",
         "",
         f"- Catalog: `{coverage['catalog_source']}` (version `{coverage['catalog_version']}`)",
-        f"- Rules: **{coverage['rule_count']}** "
-        f"(mapped to known techniques: {coverage['mapped_rule_count']} / {coverage['mapped_percentage']}%)",
-        f"- Techniques covered: **{coverage['covered_technique_count']} / {coverage['technique_count']}** "
-        f"({coverage['technique_coverage_percentage']}%)",
+        (
+            f"- Rules: **{coverage['rule_count']}** "
+            f"(mapped to known techniques: {coverage['mapped_rule_count']} / {coverage['mapped_percentage']}%)"
+        ),
+        (
+            f"- Techniques covered: **{coverage['covered_technique_count']} / {coverage['technique_count']}** "
+            f"({coverage['technique_coverage_percentage']}%)"
+        ),
         f"- Tactics covered: **{coverage['covered_tactic_count']} / {coverage['tactic_count']}**",
         "",
         "## Coverage by Tactic",

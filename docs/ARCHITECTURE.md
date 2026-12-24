@@ -87,7 +87,7 @@ flowchart LR
 1. **Load:** `loader.resolve_within_root()` verifies each candidate path; YAML rules are parsed with `yaml.safe_load` into `DetectionRule` objects.
 2. **Validate:** `validator` checks schema and condition AST; field names in selectors are checked against the vocabulary of events whose `logsource` matches the rule. Duplicate IDs are checked across the whole rule set.
 3. **Map:** `attack` extracts `attack.tXXXX` tags and resolves names/tactics from the offline catalog, producing coverage matrices and gaps.
-4. **Evaluate:** For each rule, `evaluator` selects events with a compatible `logsource` and calls `sigma_engine.evaluate_condition(ast, event.data)`. Matched `event_id`s are diffed against `expectations.json` to compute confusion-matrix counts and derived metrics.
+4. **Evaluate:** For each rule, `evaluator` selects events with a compatible `logsource` and calls `sigma_engine.evaluate_ast(ast, rule.selectors, event.data, case_sensitive=...)` on the condition AST produced by `parse_condition` (equivalently `evaluate_condition(condition, rule.selectors, event.data)`). Matched `event_id`s are diffed against `expectations.json` to compute confusion-matrix counts and derived metrics.
 5. **Report:** `reporter` serializes the computed structures to Markdown, JSON and HTML; no metric is hardcoded.
 
 ## 4. Condition Grammar (EBNF)

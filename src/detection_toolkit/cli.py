@@ -14,7 +14,7 @@ import yaml
 from .attack import AttackCatalog
 from .config import Settings, configure_logging
 from .datasets import dataset_summary, load_events, load_expectations
-from .errors import ConfigError, DatasetError, LoaderError, ReportError, ToolkitError
+from .errors import ConfigError, ReportError, ToolkitError
 from .evaluator import dataset_integrity_checks, evaluate_rules
 from .loader import (
     discover_rule_files,
@@ -167,9 +167,11 @@ def cmd_validate(args: argparse.Namespace, settings: Settings) -> int:
         _emit(json.dumps(payload, indent=2) + "\n", args.output, settings)
     else:
         lines = [
-            "Validation summary: "
-            f"{validation.total_errors} error(s), {validation.total_warnings} warning(s) "
-            f"across {len(validation.results)} rule(s), {len(load_errors)} load error(s)."
+            (
+                f"Validation summary: {validation.total_errors} error(s), "
+                f"{validation.total_warnings} warning(s) across "
+                f"{len(validation.results)} rule(s), {len(load_errors)} load error(s)."
+            )
         ]
         for msg in error_messages:
             lines.append(f"  ERROR: {msg}")
@@ -330,7 +332,7 @@ def cmd_new_rule(args: argparse.Namespace, settings: Settings) -> int:
         "description": "TODO: describe the suspicious behaviour this rule detects using synthetic telemetry.",
         "author": "Mirage — Cybersecurity Analyst | SOC Operations | Detection Engineering",
         "references": ["https://attack.mitre.org/"],
-        "tags": [f"attack.{technique.lower()}", f"attack.tactic.todo"],
+        "tags": [f"attack.{technique.lower()}", "attack.tactic.todo"],
         "logsource": {"category": "process_creation", "product": "windows"},
         "detection": {
             "selection": {"Image|endswith": "\\powershell.exe"},
@@ -430,9 +432,12 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         print("[INTERRUPTED] Aborted by user.", file=sys.stderr)
         return EXIT_CHECK_FAILED
-    except Exception as exc:  # noqa: BLE001 - never leak stack traces to end users
-        LOG.exception("Unexpected failure: %s", exc)
-        print(f"[INTERNAL_ERROR] Unexpected failure: {exc}", file=sys.stderr)
+    except Exception:
+        LOG.exception("Unexpected failure")
+        print(
+            "[INTERNAL_ERROR] Unexpected internal failure — details written to the log.",
+            file=sys.stderr,
+        )
         return EXIT_INPUT_ERROR
 
 

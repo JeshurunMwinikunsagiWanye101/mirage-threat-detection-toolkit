@@ -1,5 +1,5 @@
 Mirage Threat Detection Engineering Toolkit - genuine CLI demonstration transcript
-Generated (UTC): 2026-12-24T03:11:31Z
+Generated (UTC): 2026-12-24T19:42:44Z
 Command prefix: python -m detection_toolkit.cli
 Environment: Python 3.11.9, PyYAML 6.0.5, pytest 9.2.0; synthetic local data only
 ========================================================================================
@@ -70,7 +70,7 @@ $ python -m detection_toolkit.cli test
 [exit code: 0]
 # Detection Evaluation Report
 
-- Generated (UTC): `2026-12-24T03:11:32Z`
+- Generated (UTC): `2026-12-24T19:42:45Z`
 - Synthetic datasets: `datasets/linux_auth.jsonl`, `datasets/proxy_network.jsonl`, `datasets/windows_sysmon.jsonl`
 - Events evaluated: **78** (benign: 45, malicious: 33)
 - Rules evaluated: **15**
@@ -120,7 +120,7 @@ $ python -m detection_toolkit.cli test
 $ python -m detection_toolkit.cli test --rule PROC-001 --json
 [exit code: 0]
 {
-  "generated_at": "2026-12-24T03:11:32Z",
+  "generated_at": "2026-12-24T19:42:45Z",
   "dataset_files": [
     "datasets/linux_auth.jsonl",
     "datasets/proxy_network.jsonl",

@@ -8,7 +8,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .attack import AttackCatalog
-from .datasets import events_for_rule, field_vocabulary, logsource_matches
+from .datasets import field_vocabulary, logsource_matches
+from .errors import RuleValidationError
 from .models import (
     ALLOWED_LEVELS,
     ALLOWED_STATUSES,
@@ -163,7 +164,7 @@ def validate_rule(
         if isinstance(condition, str) and condition.strip():
             try:
                 ast = parse_condition(condition)
-            except Exception as exc:  # ConditionSyntaxError derives from RuleValidationError
+            except RuleValidationError as exc:  # includes ConditionSyntaxError
                 _issue(
                     result,
                     "error",

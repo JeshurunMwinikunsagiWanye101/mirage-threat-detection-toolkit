@@ -13,10 +13,12 @@ from .errors import ConfigError
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _load_dotenv(path: Path) -> None:
+def _load_dotenv(path: Path, *, max_bytes: int = 64 * 1024) -> None:
     """Load simple KEY=VALUE pairs from a local .env file without overriding os.environ."""
     if not path.is_file():
         return
+    if path.stat().st_size > max_bytes:
+        raise ConfigError(f".env file exceeds {max_bytes} bytes: {path}")
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -62,11 +64,18 @@ class Settings:
     log_file: Path | None
 
     @classmethod
-    def from_env(cls, *, root: Path | None = None) -> "Settings":
-        _load_dotenv((root or PACKAGE_ROOT) / ".env")
+    def from_env(cls, *, root: Path | None = None) -> Settings:
         base = Path(root or os.environ.get("MIRAGE_ROOT", PACKAGE_ROOT)).resolve()
+        _load_dotenv(base / ".env")
         log_file_raw = os.environ.get("MIRAGE_LOG_FILE", "").strip()
-        log_file = (base / log_file_raw).resolve() if log_file_raw else None
+        log_file: Path | None = None
+        if log_file_raw:
+            from .loader import resolve_within_root
+
+            try:
+                log_file = resolve_within_root(log_file_raw, base, label="MIRAGE_LOG_FILE")
+            except Exception as exc:
+                raise ConfigError(f"MIRAGE_LOG_FILE must stay within the project root: {exc}") from exc
         level = os.environ.get("MIRAGE_LOG_LEVEL", "WARNING").upper()
         if level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
             raise ConfigError(f"MIRAGE_LOG_LEVEL invalid: {level!r}")

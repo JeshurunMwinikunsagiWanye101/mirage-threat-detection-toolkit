@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from conftest import make_rule
-from detection_toolkit.attack import AttackCatalog
 
 
 def test_catalog_loads_tactics_and_techniques(catalog):
