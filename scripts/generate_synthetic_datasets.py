@@ -461,6 +461,22 @@ EXPECTATIONS: dict[str, list[str]] = {
 }
 
 
+
+import os
+
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
+
 def main() -> None:
     DATASETS.mkdir(parents=True, exist_ok=True)
     groups = {
@@ -471,7 +487,7 @@ def main() -> None:
     all_ids: set[str] = set()
     for filename, records in groups.items():
         for rec in records:
-            assert rec["event_id"] not in all_ids, f"duplicate {rec['event_id']}"
+            _require(rec["event_id"] not in all_ids, f"duplicate {rec['event_id']}")
             all_ids.add(str(rec["event_id"]))
         path = DATASETS / filename
         path.write_text(
@@ -481,7 +497,7 @@ def main() -> None:
         print(f"Wrote {path.relative_to(ROOT).as_posix()}: {len(records)} events")
     for rule_id, ids in EXPECTATIONS.items():
         unknown = set(ids) - all_ids
-        assert not unknown, f"{rule_id}: unknown event IDs {unknown}"
+        _require(not unknown, f"{rule_id}: unknown event IDs {unknown}")
     manifest = {
         "version": 1,
         "description": (

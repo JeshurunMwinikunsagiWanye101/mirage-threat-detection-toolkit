@@ -1,5 +1,7 @@
 # Mirage Threat Detection Engineering Toolkit
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-threat-detection-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-threat-detection-toolkit/actions/workflows/ci.yml)
+
 > **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 > Cyber Security student at the University of Mines and Technology (UMaT), Ghana; completed cybersecurity practical labs; **awaiting** NextPath Ghana certificate (not yet awarded).
 

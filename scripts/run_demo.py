@@ -8,7 +8,7 @@ evidence/coverage-report.json from the live CLI.
 from __future__ import annotations
 
 import os
-import subprocess
+import subprocess  # nosec B404 - demo runner, fixed internal argv only
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -36,6 +36,20 @@ DEMO_COMMANDS: list[list[str]] = [
 ]
 
 
+
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
+
 def main() -> int:
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
@@ -51,7 +65,7 @@ def main() -> int:
     ]
     for args in DEMO_COMMANDS:
         full = ["python", "-m", "detection_toolkit.cli", *args]
-        proc = subprocess.run(
+        proc = subprocess.run(  # nosec B603 - fixed internal argv, no shell
             [sys.executable, "-m", "detection_toolkit.cli", *args],
             cwd=ROOT,
             env=env,
