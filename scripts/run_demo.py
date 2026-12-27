@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +43,7 @@ def main() -> int:
     env["PYTHONIOENCODING"] = "utf-8"
     lines = [
         "Mirage Threat Detection Engineering Toolkit - genuine CLI demonstration transcript",
-        f"Generated (UTC): {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}",
+        f"Generated (UTC): {datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}",
         "Command prefix: python -m detection_toolkit.cli",
         "Environment: Python 3.11.9, PyYAML 6.0.5, pytest 9.2.0; synthetic local data only",
         "=" * 88,
@@ -59,6 +59,7 @@ def main() -> int:
             text=True,
             encoding="utf-8",
             timeout=90,
+            check=False,
         )
         lines.append("$ " + " ".join(full))
         lines.append(f"[exit code: {proc.returncode}]")
